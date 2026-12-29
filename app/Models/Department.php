@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model;
 
 class Department extends Model
@@ -16,5 +17,9 @@ class Department extends Model
     public function updatedBy()
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+    public function employees()
+    {
+        return $this->hasMany(Employee::class, 'department_id', 'id');
     }
 }
