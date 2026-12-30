@@ -82,43 +82,35 @@ class EmployeeController extends Controller
                 }
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Employee $employee)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, Employee $employee)
     {
-        $employee = Employee::find($employee->id);
-
         $validated = $request->validate([
-            'department_id' => 'required|exists:departments,id',
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'email' => [
+            'department_id' => 'sometimes|required|exists:departments,id',
+            'first_name'    => 'sometimes|required|string|max:255',
+            'last_name'     => 'sometimes|required|string|max:255',
+            'email'         => [
                 'sometimes',
                 'required',
                 'email',
                 Rule::unique('employees', 'email')->ignore($employee->id),
             ],
-            'phone' => 'sometimes|required|string|max:255',
-            'designation' => 'sometimes|required|string|max:255',
-            'salary' => 'sometimes|required|numeric',
-            'join_date' => 'sometimes|required|date',
-            'is_active' => 'sometimes|required|boolean',
+            'phone'         => 'sometimes|required|string|max:255',
+            'designation'   => 'sometimes|required|string|max:255',
+            'salary'        => 'sometimes|required|numeric',
+            'join_date'     => 'sometimes|required|date',
+            'is_active'     => 'sometimes|required|boolean',
         ]);
-
+    
         $employee->update($validated);
-
+    
         return response()->json([
+            'success' => true,
             'message' => 'Employee updated successfully',
-            'data' => $employee
+            'data'    => $employee->fresh('department'),
         ]);
     }
 

@@ -9,7 +9,8 @@ Route::group(['prefix' => 'v1'], function () {  //api/v1/departments
     Route::get('/departments/{id}', [DepartmentController::class, 'showDepartment']); //api/v1/departments/{id}
     Route::put('/departments/{id}', [DepartmentController::class, 'updateDepartment']); //api/v1/departments/{id}
     Route::delete('/departments/{id}', [DepartmentController::class, 'deleteDepartment']); //api/v1/departments/{id}
-    Route::apiResource('employees', EmployeeController::class);
+
+    Route::apiResource('employees', EmployeeController::class); 
 
 });
 
