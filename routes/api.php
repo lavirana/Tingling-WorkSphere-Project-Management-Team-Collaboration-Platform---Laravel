@@ -1,12 +1,16 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\EmployeeController;
 
 Route::group(['prefix' => 'v1'], function () {  //api/v1/departments
-
     Route::get('/departments', [DepartmentController::class, 'index']); //api/v1/departments
     Route::post('/departments', [DepartmentController::class, 'storeDepartment']); //api/v1/departments
     Route::get('/departments/{id}', [DepartmentController::class, 'showDepartment']); //api/v1/departments/{id}
     Route::put('/departments/{id}', [DepartmentController::class, 'updateDepartment']); //api/v1/departments/{id}
     Route::delete('/departments/{id}', [DepartmentController::class, 'deleteDepartment']); //api/v1/departments/{id}
+    Route::apiResource('employees', EmployeeController::class);
+
 });
+
+
