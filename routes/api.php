@@ -2,6 +2,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\Api\AuthController;
 
 Route::group(['prefix' => 'v1'], function () {  //api/v1/departments
     Route::get('/departments', [DepartmentController::class, 'index']); //api/v1/departments
@@ -11,6 +12,8 @@ Route::group(['prefix' => 'v1'], function () {  //api/v1/departments
     Route::delete('/departments/{id}', [DepartmentController::class, 'deleteDepartment']); //api/v1/departments/{id}
 
     Route::apiResource('employees', EmployeeController::class); 
+
+    Route::post('/register', [AuthController::class, 'register']);
 
 });
 
