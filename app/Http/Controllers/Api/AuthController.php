@@ -81,4 +81,26 @@ public function login(Request $request){
 }
 
 
+// Get logged-in user profile
+public function profile(Request $request){
+    return response()->json([
+        'success' => true,
+        'message' => 'Profile fetched successfully',
+        'user' => $request->user(),
+    ]);
+}
+
+
+// Logout user
+public function logout(Request $request)
+{
+    $request->user()->currentAccessToken()->delete();
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Logout successful',
+    ]);
+}
+//currentAccessToken()->delete() sirf current login token revoke karta hai.
+
 }
