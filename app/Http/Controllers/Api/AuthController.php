@@ -48,4 +48,37 @@ class AuthController extends Controller
 //createToken()	Sanctum token generate karta hai
 //plainTextToken	API response mein usable token deta hai
 
+
+public function login(Request $request){
+    //validate input
+    $validated = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required|string'
+    ]);
+
+    //Find user by email
+    $user = User::Where('email', $validated['email'])->first();
+
+    //verify credentials
+    if(!$user ||  !Hash::Check($validated['password'], $user->password)){
+        return response()->json([
+            'success' => false,
+            'message' => 'Invalid email or password'
+        ], 401);
+    }
+//Hash::check() password ko verify karta hai.
+//Password database se plain text mein compare nahi hota. Laravel secure hash verification karta hai.
+
+        // Generate API token
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Login successful',
+            'user' => $user,
+            'token' => $token,
+        ]);
+}
+
+
 }

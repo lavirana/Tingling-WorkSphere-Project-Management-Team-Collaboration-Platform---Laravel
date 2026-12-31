@@ -14,6 +14,7 @@ Route::group(['prefix' => 'v1'], function () {  //api/v1/departments
     Route::apiResource('employees', EmployeeController::class); 
 
     Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
 
 });
 
