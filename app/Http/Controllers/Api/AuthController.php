@@ -102,5 +102,5 @@ public function logout(Request $request)
     ]);
 }
 //currentAccessToken()->delete() sirf current login token revoke karta hai.
-
+//Authentication tells us who you are, while Authorization decides what you are allowed to do.
 }
